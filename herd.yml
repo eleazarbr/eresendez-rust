@@ -1,0 +1,5 @@
+app_server:
+    command: npm run dev
+    env:
+        SERVER_HOST: '127.0.0.1'
+        SERVER_PORT: '{{port}}'
