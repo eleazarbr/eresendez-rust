@@ -1,0 +1,61 @@
+name: Build release
+
+on:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    release:
+        if: github.ref == 'refs/heads/main'
+        runs-on: ubuntu-24.04
+        env:
+            CARGO_BUILD_BUILD_DIR: '{workspace-root}/target'
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+
+            - uses: dtolnay/rust-toolchain@stable
+
+            - uses: Swatinem/rust-cache@v2
+
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+
+            - name: Test and build
+              run: |
+                  npm ci
+                  npm run types:check
+                  npm run check
+                  cargo test --locked
+                  npm run build
+                  cargo build --release --locked
+
+            - name: Package release
+              run: |
+                  staging_dir="$RUNNER_TEMP/eresendez-rust-release"
+                  artifact_dir="$RUNNER_TEMP/eresendez-rust-artifact"
+                  archive_name="eresendez-rust-$GITHUB_SHA.tar.gz"
+
+                  mkdir -p "$staging_dir"/{resources,storage/app,storage/logs} "$artifact_dir"
+                  install -m 0755 target/release/eresendez-rust "$staging_dir/eresendez-rust"
+                  cp -R public "$staging_dir/public"
+                  rm -f "$staging_dir/public/hot"
+                  cp -R resources/views "$staging_dir/resources/views"
+
+                  tar -C "$staging_dir" -czf "$artifact_dir/$archive_name" eresendez-rust public resources storage
+                  cd "$artifact_dir"
+                  sha256sum "$archive_name" > "$archive_name.sha256"
+
+            - name: Upload release artifact
+              uses: actions/upload-artifact@v7
+              with:
+                  name: eresendez-rust-${{ github.sha }}
+                  path: ${{ runner.temp }}/eresendez-rust-artifact/
+                  if-no-files-found: error
+                  compression-level: 0
+                  overwrite: true
