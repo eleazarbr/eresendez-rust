@@ -14,6 +14,7 @@
         "@inertiajs/vite": "^3.8.0",
         "@inertiajs/vue3": "^3.8.0",
         "@tailwindcss/vite": "^4.3.3",
+        "retrostrap": "0.1.1",
         "tailwindcss": "^4.3.3",
         "typescript": "^5.9.3",
         "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",

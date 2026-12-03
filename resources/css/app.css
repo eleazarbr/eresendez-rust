@@ -1,4 +1,8 @@
+@layer theme, base, components, retrostrap, utilities;
+
 @import 'tailwindcss';
+@import 'retrostrap/retrostrap.min.css' layer(retrostrap);
+@import 'retrostrap/themes/midnight.css' layer(retrostrap);
 
 @source '../js';
 

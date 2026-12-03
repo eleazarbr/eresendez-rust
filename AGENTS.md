@@ -1,6 +1,6 @@
 # Laravel for Rust Application
 
-This is a full-stack Laravel for Rust application with an Inertia + Vue 3 + TypeScript + Tailwind frontend.
+This is a personal website built with Laravel for Rust, Inertia, Vue 3, and TypeScript. The frontend uses RetroStrap and Tailwind CSS.
 
 ## Project Layout
 
@@ -33,6 +33,14 @@ This is a full-stack Laravel for Rust application with an Inertia + Vue 3 + Type
 - Keep handlers lean and resource-oriented, using standard CRUD actions (`index`, `show`, `create`, `store`, `edit`, `update`, `destroy`). When an operation doesn't fit those verbs, create a focused sub-resource handler module rather than adding custom verb functions to an existing resource.
 - Write expressive, direct, idiomatic Rust. Favor clear domain names, short cohesive functions, and shallow structure over layers of indirection (no speculative repositories or abstract wrappers). Use comments sparingly—only for a non-obvious *why*, never to narrate what the code does.
 - Keep tests straightforward and focused on app behavior. Write HTTP feature tests (`app.get`, `app.post`, etc.) with subsystem fakes (`queue::fake`, `mail::fake`, etc.), and test jobs, listeners, and scheduled logic directly in their own test files. Verify changes with real tests rather than throwaway scripts, and do not test framework behavior itself.
+
+## Frontend design
+
+- Use RetroStrap classes and theme variables for visual styling, including typography, colors, borders, and window or panel styles. Use Tailwind utilities for layout, spacing, sizing, and responsive behavior.
+- Keep Midnight as the fixed theme through `data-rs-theme="midnight"` in `resources/views/app.html`. Keep the RetroStrap CSS imports in `resources/css/app.css`, after Tailwind's base layer and before its utilities in the cascade.
+- Use RetroStrap as CSS only. Implement any needed interactivity in Vue and keep navigation in Inertia.
+- Use `resources/js/pages/Home.vue` as the first reference for new UI. Reuse the site's visual patterns in Vue components when multiple pages need them.
+- For visual changes, run `npm run build` and check the result in Herd at `http://eresendez-rust.test`.
 
 ## Skills
 
